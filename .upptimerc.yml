@@ -29,8 +29,8 @@ status-website:
   cname: status.primairvastgoed.nl
   name: Primair Vastgoed Status
   theme: light
-  logoUrl: /primair-vastgoed.png
-  favicon: /primair-beeldmerk.png
+  logoUrl: https://raw.githubusercontent.com/lucasenlucas/Primair_Beheer-status/master/assets/primair-vastgoed.png
+  favicon: https://raw.githubusercontent.com/lucasenlucas/Primair_Beheer-status/master/assets/primair-beeldmerk.png
 
   introTitle: "Status van onze websites"
   introMessage: "Bekijk welke websites bereikbaar zijn en of er storingen zijn gemeld."
