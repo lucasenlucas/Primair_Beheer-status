@@ -25,22 +25,15 @@ sites:
   - name: 2nd Home
     url: https://2ndhome.nl
 
-  # Tijdelijke monitor. Verander /503 in /200 om herstel te testen.
-  - name: Testmonitor
-    slug: testmonitor
-    url: https://httpstat.us/503
-    expectedStatusCodes:
-      - 200
-
 i18n:
   locale: nl-NL
   allSystemsOperational: Geen openstaande storingsmeldingen
   activeIncidents: Actuele storingen
   pastIncidents: Eerdere storingen
   liveStatus: Status per website
-  overallUptime: "Beschikbaarheid: $UPTIME"
+  overallUptime: "$UPTIME uptime"
   overallUptimeTitle: Beschikbaarheid
-  averageResponseTime: "Responstijd: $TIME ms"
+  averageResponseTime: "$TIME ms"
   averageResponseTimeTitle: Gemiddelde responstijd
   duration24H: 24 uur
   duration7D: 7 dagen
@@ -80,53 +73,57 @@ status-website:
 
   css: |
     :root {
-      --brand: #1e4d77;
-      --ink: #20303e;
+      --primair: #1e4d77;
+      --ink: #192731;
       --muted: #526575;
-      --line: #dce4ea;
+      --line: #dce3e9;
+      --good: #15846c;
+      --warn: #ad670a;
+      --bad: #be4049;
       --body-background-color: #fff;
       --body-text-color: var(--ink);
-      --nav-background-color: #fff;
-      --nav-border-bottom-color: transparent;
-      --nav-current-border-bottom-color: var(--brand);
       --card-background-color: #fff;
       --card-border-color: var(--line);
+      --nav-background-color: #fff;
+      --nav-border-bottom-color: transparent;
+      --nav-current-border-bottom-color: var(--primair);
+      --up-border-left-color: var(--good);
+      --down-border-left-color: var(--bad);
+      --degraded-border-left-color: var(--warn);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      color: var(--ink);
-      background: #fff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.5;
+      color: var(--ink);
+      background: white;
     }
 
     nav .container, main.container {
-      width: 100%;
-      max-width: 980px;
+      max-width: 960px;
       margin-inline: auto;
       padding-inline: clamp(16px, 4vw, 40px);
     }
 
     body nav {
       padding: 0;
-      margin-bottom: 28px;
+      margin-bottom: clamp(24px, 4vw, 48px);
       border: 0;
     }
 
     nav .container {
-      min-height: 84px;
+      min-height: 88px;
       gap: 12px;
       flex-wrap: wrap;
     }
 
     nav a.logo { margin: 0; }
-
     nav a.logo img {
       display: block;
-      width: clamp(118px, 18vw, 166px);
+      width: clamp(116px, 18vw, 168px);
       height: auto;
       margin: 0;
     }
@@ -140,28 +137,27 @@ status-website:
     }
 
     nav li a {
+      display: inline-block;
       padding: 9px 14px;
       border-radius: 8px;
-      background: var(--brand);
-      color: #fff;
-      font-size: .85rem;
+      color: white;
+      background: var(--primair);
+      font-size: .875rem;
       font-weight: 600;
+      transition: background-color 150ms ease;
     }
 
     nav li a:hover { background: #143956; }
 
     main > header { margin-bottom: 18px; }
-
+    main h1, main h2, main h4 { color: var(--ink); }
     main h1 {
-      margin-bottom: 0;
-      color: var(--ink);
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
       font-weight: 650;
-      letter-spacing: -.045em;
+      letter-spacing: -.04em;
     }
 
     main h2 {
-      color: var(--ink);
       font-size: 1.18rem;
       font-weight: 650;
       letter-spacing: -.025em;
@@ -170,39 +166,40 @@ status-website:
     main > article.up {
       padding: 0;
       overflow: hidden;
-      border: 1px solid #9bd3c2;
+      border: 1px solid #87c9b8;
       border-radius: 12px;
-      background: #fff;
+      background: white;
       font-size: 0;
     }
 
-    main > article.up::before, main > article.up::after {
+    main > article.up::before,
+    main > article.up::after {
       display: block;
-      padding: 13px 18px;
+      padding: 15px 20px;
     }
 
     main > article.up::before {
       content: "Geen openstaande storingsmeldingen";
-      background: #e1f5ed;
-      color: #145947;
+      color: #115848;
+      background: #ddf5ed;
       font-size: 1.05rem;
       font-weight: 650;
     }
 
     main > article.up::after {
-      content: "De laatste metingen staan hieronder per website.";
+      content: "Bekijk hieronder de laatste metingen per website.";
       color: var(--muted);
-      font-size: .9rem;
+      font-size: .94rem;
     }
 
     main article.down-active {
       border-radius: 10px;
-      background: #fff5f4;
+      background: #fff5f5;
     }
 
     main .f:has(+ .live-status) {
-      gap: 12px;
       padding: 16px 18px;
+      gap: 12px;
       border: 1px solid var(--line);
       border-radius: 12px 12px 0 0;
     }
@@ -210,10 +207,10 @@ status-website:
     main .f:has(+ .live-status) h2 { margin: 0; }
 
     form:has(#data_month) {
-      gap: 2px;
+      gap: 3px;
       padding: 3px;
       border-radius: 8px;
-      background: #eff3f6;
+      background: #f0f4f7;
     }
 
     form:has(#data_month) label {
@@ -222,120 +219,94 @@ status-website:
       padding: 4px 8px;
       border-radius: 5px;
       color: var(--muted);
-      font-size: .8rem;
+      font-size: .79rem;
       cursor: pointer;
     }
 
     form:has(#data_month) input {
-      position: absolute;
       display: block;
+      position: absolute;
       width: 1px;
       height: 1px;
+      overflow: hidden;
       clip-path: inset(50%);
     }
 
     form:has(#data_month) input:checked + label {
-      color: var(--brand);
+      color: var(--primair);
       background: white;
-      box-shadow: 0 1px 3px #19334c20;
+      box-shadow: 0 1px 3px #19334c24;
     }
 
-    :focus-visible, form:has(#data_month) input:focus-visible + label {
-      outline: 2px solid var(--brand);
+    :focus-visible,
+    form:has(#data_month) input:focus-visible + label {
+      outline: 2px solid var(--primair);
       outline-offset: 3px;
     }
 
     section.live-status {
-      overflow: hidden;
       border: 1px solid var(--line);
       border-top: 0;
       border-radius: 0 0 12px 12px;
+      overflow: hidden;
     }
 
     section.live-status article.graph {
-      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(140px, 24vw, 220px);
-      align-content: center;
-      gap: 3px 24px;
-      min-height: 108px;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: baseline;
+      gap: 7px 14px;
       margin: 0;
-      padding: 15px 20px;
+      padding: 17px 18px;
       border: 0;
       border-radius: 0;
-      background: #fff;
+      background: white;
       transition: background-color 160ms ease;
     }
 
-    section.live-status article.graph + article.graph {
-      border-top: 1px solid var(--line);
-    }
+    section.live-status article + article { border-top: 1px solid var(--line); }
+    section.live-status article.graph:hover { background: #f7fafc; }
+    section.live-status article h4 { margin: 0; font-size: 1rem; }
+    section.live-status article h4 img { display: none; }
 
-    section.live-status article.graph:hover,
-    section.live-status article.graph:focus-within {
-      background-color: #f6f9fb;
-    }
-
-    section.live-status article.graph > * { grid-column: 1; }
-
-    section.live-status article.graph h4 {
-      margin: 0 0 2px;
-      color: var(--ink);
-      font-size: 1rem;
-    }
-
-    section.live-status article.graph h4 img { display: none; }
-
-    section.live-status article.graph h4::after {
+    section.live-status article h4::before {
+      content: "";
       display: inline-block;
-      margin-left: 9px;
-      font-size: .72rem;
-      font-weight: 550;
-      vertical-align: middle;
+      width: 9px;
+      height: 9px;
+      margin-right: 9px;
+      border-radius: 50%;
+      background: #8996a0;
     }
 
-    section.live-status article.up h4::after {
-      content: "Bereikbaar";
-      color: #17684e;
-    }
+    section.live-status .up h4::before { background: var(--good); }
+    section.live-status .down h4::before { background: var(--bad); }
+    section.live-status .degraded h4::before { background: var(--warn); }
 
-    section.live-status article.down h4::after {
-      content: "Onbereikbaar";
-      color: #a13239;
-    }
-
-    section.live-status article.degraded h4::after {
-      content: "Vertraagd";
-      color: #845510;
-    }
-
-    section.live-status article.graph > div {
+    section.live-status article > div {
       color: var(--muted);
-      font-size: .82rem;
+      font-size: .83rem;
       font-variant-numeric: tabular-nums;
     }
 
-    section.live-status article.graph .data {
-      padding: 0;
-      color: var(--ink);
-      font-weight: 600;
+    .pv-history { grid-column: 1 / -1; }
+    .pv-strip {
+      display: grid;
+      grid-template-columns: repeat(30, minmax(0, 1fr));
+      gap: 3px;
+      margin: 5px 0;
     }
 
-    section.live-status article.graph::before {
-      content: "";
-      grid-column: 2;
-      grid-row: 1 / span 3;
-      align-self: center;
-      width: 100%;
-      height: 58px;
-      border-radius: 6px;
-      background-color: #f2f6f9;
-      background-image: var(--background);
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: contain;
-      pointer-events: none;
+    .pv-strip i {
+      height: 14px;
+      border-radius: 2px;
+      background: #dbe2e8;
     }
+
+    .pv-strip .ok { background: #24a58a; }
+    .pv-strip .partial { background: #dfa12f; }
+    .pv-strip .out { background: #cf5960; }
+    .pv-caption { font-size: .73rem; color: var(--muted); }
 
     @keyframes pv-enter {
       from { opacity: 0; transform: translateY(4px); }
@@ -343,27 +314,117 @@ status-website:
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      main > header, main > article.up, section.live-status article.graph {
+      main > header, main > article.up, .pv-strip {
         animation: pv-enter 220ms ease-out both;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      section.live-status article.graph { transition: none; }
+      *, *::before, *::after { transition-duration: 0s !important; }
     }
 
-    @media (max-width: 540px) {
-      nav .container { min-height: 72px; }
-      nav li a { padding: 8px 10px; font-size: .78rem; }
+    @media (max-width: 580px) {
+      nav .container { min-height: 74px; }
+      nav li a { font-size: .78rem; padding: 8px 10px; }
       section.live-status article.graph {
-        grid-template-columns: 1fr;
-        padding: 14px 16px;
+        grid-template-columns: 1fr auto;
+        padding: 14px;
+        gap: 4px 8px;
       }
-      section.live-status article.graph::before {
-        grid-column: 1;
-        grid-row: 4;
-        height: 46px;
-        margin-top: 5px;
-        background-position: left center;
-      }
+      section.live-status article.graph h4 { grid-column: 1 / -1; }
+      .pv-strip { gap: 2px; }
     }
+
+  js: |
+    (() => {
+      const root = 'https://raw.githubusercontent.com/lucasenlucas/Primair_Beheer-status/master/history/';
+      const day = 86400000;
+      const windows = new Map();
+      let summary;
+
+      async function getText(path) {
+        const response = await fetch(root + path);
+        if (!response.ok) throw new Error('Meetgegevens niet beschikbaar');
+        return response.text();
+      }
+
+      function getWindow(slug) {
+        if (!windows.has(slug)) {
+          windows.set(slug, getText(slug + '.yml').then(text => {
+            const date = key => Date.parse(
+              (text.match(new RegExp('^' + key + ':\\s*(.+)$', 'm')) || [])[1]
+            );
+            return { start: date('startTime'), end: date('lastUpdated') };
+          }));
+        }
+        return windows.get(slug);
+      }
+
+      async function addHistory(row) {
+        if (row.dataset.pvHistory) return;
+        const link = row.querySelector('h4 a');
+        if (!link) return;
+        row.dataset.pvHistory = 'loading';
+
+        try {
+          const slug = new URL(link.href).pathname.split('/').filter(Boolean).pop();
+          if (!summary) summary = getText('summary.json').then(JSON.parse);
+          const [sites, range] = await Promise.all([summary, getWindow(slug)]);
+          const site = sites.find(item => item.slug === slug);
+          if (!site || !site.dailyMinutesDown || !row.isConnected) return;
+
+          const today = new Date();
+          today.setUTCHours(0, 0, 0, 0);
+          const history = document.createElement('div');
+          history.className = 'pv-history';
+          const strip = document.createElement('div');
+          strip.className = 'pv-strip';
+          strip.setAttribute('aria-hidden', 'true');
+          let affected = 0;
+          let unknown = 0;
+
+          for (let offset = 30; offset >= 1; offset--) {
+            const start = today.getTime() - offset * day;
+            const key = new Date(start).toISOString().slice(0, 10);
+            const bar = document.createElement('i');
+            if (start >= range.start && start + day <= range.end) {
+              const minutes = Number(site.dailyMinutesDown[key] || 0);
+              bar.className = minutes >= 1440 ? 'out' : minutes > 0 ? 'partial' : 'ok';
+              if (minutes > 0) affected++;
+            } else {
+              unknown++;
+            }
+            strip.append(bar);
+          }
+
+          const caption = document.createElement('span');
+          caption.className = 'pv-caption';
+          caption.textContent = 'Laatste 30 dagen · ' + (
+            affected === 1 ? '1 dag met uitval' : affected + ' dagen met uitval'
+          ) + (unknown ? ' · ' + unknown + ' zonder volledige meetperiode' : '');
+          history.append(strip, caption);
+          row.append(history);
+        } catch {
+          // De standaardrij met status en uptime blijft beschikbaar.
+        }
+      }
+
+      function scan() {
+        document.querySelectorAll('.live-status article.graph:not([data-pv-history])')
+          .forEach(addHistory);
+      }
+
+      function start() {
+        scan();
+        new MutationObserver(scan).observe(document.body, {
+          childList: true,
+          subtree: true
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start, { once: true });
+      } else {
+        start();
+      }
+    })();
