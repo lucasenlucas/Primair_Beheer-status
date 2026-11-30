@@ -25,45 +25,107 @@ sites:
   - name: 2nd Home
     url: https://2ndhome.nl
 
+i18n:
+  locale: nl-NL
+  allSystemsOperational: Geen openstaande storingsmeldingen
+  activeIncidents: Actuele storingen
+  pastIncidents: Eerdere storingen
+  liveStatus: Status per website
+  overallUptime: "$UPTIME uptime"
+  overallUptimeTitle: Beschikbaarheid
+  averageResponseTime: "$TIME ms"
+  averageResponseTimeTitle: Gemiddelde responstijd
+  duration24H: 24 uur
+  duration7D: 7 dagen
+  duration30D: 30 dagen
+  duration1Y: 1 jaar
+  durationAll: Alles
+  activeIncidentSummary: "Geopend op $DATE · $POSTS berichten"
+  pastIncidentsResolved: "Opgelost in $MINUTES minuten · $POSTS berichten"
+  incidentReport: "Bekijk melding $NUMBER"
+  incidentTitle: "Storingsmelding $NUMBER"
+  incidentDetails: Details van de melding
+  incidentFixed: Opgelost
+  incidentOngoing: In behandeling
+  incidentOpenedAt: Geopend op
+  incidentClosedAt: Gesloten op
+  incidentBack: Terug naar het overzicht
+  incidentViewOnGitHub: Volg deze melding op GitHub
+  scheduledMaintenance: Gepland onderhoud
+  pastScheduledMaintenance: Eerder onderhoud
+  up: Bereikbaar
+  down: Onbereikbaar
+  degraded: Verminderd bereikbaar
+  loading: Gegevens laden
+  footer: "[Primair Vastgoed](https://primairvastgoed.nl) · Systeemstatus"
+
 status-website:
   cname: status.primairvastgoed.nl
   name: Primair Vastgoed Status
   theme: light
   logoUrl: https://raw.githubusercontent.com/lucasenlucas/Primair_Beheer-status/master/assets/primair-vastgoed.png
   favicon: https://raw.githubusercontent.com/lucasenlucas/Primair_Beheer-status/master/assets/primair-beeldmerk.png
-
-  introTitle: "Status van onze websites"
-  introMessage: "Bekijk welke websites bereikbaar zijn en of er storingen zijn gemeld."
+  introTitle: Systeemstatus
 
   navbar:
-    - title: Status
-      href: /
-    - title: Primair Vastgoed
+    - title: Naar Primair Vastgoed
       href: https://primairvastgoed.nl
 
   css: |
     :root {
-      --body-background-color: #f5f7f9;
-      --body-text-color: #333333;
-      --card-background-color: #ffffff;
-      --card-border-color: #dbe2e8;
-      --nav-background-color: #ffffff;
-      --nav-border-bottom-color: #c9c9c9;
-      --nav-current-border-bottom-color: #1e4d77;
-      --submit-button-background-color: #1e4d77;
-      --submit-button-border-color: #1e4d77;
+      --primair: #1e4d77;
+      --ink: #192731;
+      --muted: #526575;
+      --line: #dce3e9;
+      --good: #15846c;
+      --warn: #ad670a;
+      --bad: #be4049;
+      --body-background-color: #fff;
+      --body-text-color: var(--ink);
+      --card-background-color: #fff;
+      --card-border-color: var(--line);
+      --nav-background-color: #fff;
+      --nav-border-bottom-color: transparent;
+      --nav-current-border-bottom-color: var(--primair);
+      --up-border-left-color: var(--good);
+      --down-border-left-color: var(--bad);
+      --degraded-border-left-color: var(--warn);
     }
+
+    * { box-sizing: border-box; }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      line-height: 1.55;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      color: var(--ink);
+      background: white;
     }
 
+    nav .container, main.container {
+      max-width: 960px;
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 40px);
+    }
+
+    body nav {
+      padding: 0;
+      margin-bottom: clamp(24px, 4vw, 48px);
+      border: 0;
+    }
+
+    nav .container {
+      min-height: 88px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    nav a.logo { margin: 0; }
     nav a.logo img {
-      width: auto;
-      height: clamp(1.75rem, 5vw, 2.75rem);
+      display: block;
+      width: clamp(116px, 18vw, 168px);
+      height: auto;
       margin: 0;
-      object-fit: contain;
     }
 
     nav a.logo div {
@@ -74,51 +136,295 @@ status-website:
       clip-path: inset(50%);
     }
 
-    @media (max-width: 38rem) {
-      nav .container {
-        flex-wrap: wrap;
-      }
-
-      nav a.logo {
-        margin-right: 0.5rem;
-      }
-
-      nav li a {
-        padding: 0.75rem 0.5rem;
-      }
+    nav li a {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 8px;
+      color: white;
+      background: var(--primair);
+      font-size: .875rem;
+      font-weight: 600;
+      transition: background-color 150ms ease;
     }
 
-    main {
-      box-sizing: border-box;
-      width: min(100%, 68rem);
-      margin-inline: auto;
-      padding-inline: clamp(1rem, 4vw, 2.5rem);
-    }
+    nav li a:hover { background: #143956; }
 
-    main h1,
-    main h2 {
-      color: #1e4d77;
-      line-height: 1.2;
-    }
-
+    main > header { margin-bottom: 18px; }
+    main h1, main h2, main h4 { color: var(--ink); }
     main h1 {
-      font-size: clamp(1.85rem, 4vw, 2.75rem);
-      letter-spacing: -0.035em;
-      margin-bottom: 0.5rem;
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      font-weight: 650;
+      letter-spacing: -.04em;
     }
 
     main h2 {
-      font-size: 1.35rem;
-      margin-top: 2rem;
+      font-size: 1.18rem;
+      font-weight: 650;
+      letter-spacing: -.025em;
     }
 
-    main article {
-      border: 1px solid #dbe2e8;
-      border-radius: 0.75rem;
-      box-shadow: 0 2px 6px rgb(30 77 119 / 5%);
+    main > article.up {
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid #87c9b8;
+      border-radius: 12px;
+      background: white;
+      font-size: 0;
     }
 
-    :focus-visible {
-      outline: 3px solid #1e4d77;
+    main > article.up::before,
+    main > article.up::after {
+      display: block;
+      padding: 15px 20px;
+    }
+
+    main > article.up::before {
+      content: "Geen openstaande storingsmeldingen";
+      color: #115848;
+      background: #ddf5ed;
+      font-size: 1.05rem;
+      font-weight: 650;
+    }
+
+    main > article.up::after {
+      content: "Bekijk hieronder de laatste metingen per website.";
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    main article.down-active {
+      border-radius: 10px;
+      background: #fff5f5;
+    }
+
+    main .f:has(+ .live-status) {
+      padding: 16px 18px;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px 12px 0 0;
+    }
+
+    main .f:has(+ .live-status) h2 { margin: 0; }
+
+    form:has(#data_month) {
+      gap: 3px;
+      padding: 3px;
+      border-radius: 8px;
+      background: #f0f4f7;
+    }
+
+    form:has(#data_month) label {
+      display: block;
+      margin: 0;
+      padding: 4px 8px;
+      border-radius: 5px;
+      color: var(--muted);
+      font-size: .79rem;
+      cursor: pointer;
+    }
+
+    form:has(#data_month) input {
+      display: block;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    form:has(#data_month) input:checked + label {
+      color: var(--primair);
+      background: white;
+      box-shadow: 0 1px 3px #19334c24;
+    }
+
+    :focus-visible,
+    form:has(#data_month) input:focus-visible + label {
+      outline: 2px solid var(--primair);
       outline-offset: 3px;
     }
+
+    section.live-status {
+      border: 1px solid var(--line);
+      border-top: 0;
+      border-radius: 0 0 12px 12px;
+      overflow: hidden;
+    }
+
+    section.live-status article.graph {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: baseline;
+      gap: 7px 14px;
+      margin: 0;
+      padding: 17px 18px;
+      border: 0;
+      border-radius: 0;
+      background: white;
+      transition: background-color 160ms ease;
+    }
+
+    section.live-status article + article { border-top: 1px solid var(--line); }
+    section.live-status article.graph:hover { background: #f7fafc; }
+    section.live-status article h4 { margin: 0; font-size: 1rem; }
+    section.live-status article h4 img { display: none; }
+
+    section.live-status article h4::before {
+      content: "";
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 9px;
+      border-radius: 50%;
+      background: #8996a0;
+    }
+
+    section.live-status .up h4::before { background: var(--good); }
+    section.live-status .down h4::before { background: var(--bad); }
+    section.live-status .degraded h4::before { background: var(--warn); }
+
+    section.live-status article > div {
+      color: var(--muted);
+      font-size: .83rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pv-history { grid-column: 1 / -1; }
+    .pv-strip {
+      display: grid;
+      grid-template-columns: repeat(30, minmax(0, 1fr));
+      gap: 3px;
+      margin: 5px 0;
+    }
+
+    .pv-strip i {
+      height: 14px;
+      border-radius: 2px;
+      background: #dbe2e8;
+    }
+
+    .pv-strip .ok { background: #24a58a; }
+    .pv-strip .partial { background: #dfa12f; }
+    .pv-strip .out { background: #cf5960; }
+    .pv-caption { font-size: .73rem; color: var(--muted); }
+
+    @keyframes pv-enter {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      main > header, main > article.up, .pv-strip {
+        animation: pv-enter 220ms ease-out both;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0s !important; }
+    }
+
+    @media (max-width: 580px) {
+      nav .container { min-height: 74px; }
+      nav li a { font-size: .78rem; padding: 8px 10px; }
+      section.live-status article.graph {
+        grid-template-columns: 1fr auto;
+        padding: 14px;
+        gap: 4px 8px;
+      }
+      section.live-status article.graph h4 { grid-column: 1 / -1; }
+      .pv-strip { gap: 2px; }
+    }
+
+  js: |
+    (() => {
+      const root = 'https://raw.githubusercontent.com/lucasenlucas/Primair_Beheer-status/master/history/';
+      const day = 86400000;
+      const windows = new Map();
+      let summary;
+
+      async function getText(path) {
+        const response = await fetch(root + path);
+        if (!response.ok) throw new Error('Meetgegevens niet beschikbaar');
+        return response.text();
+      }
+
+      function getWindow(slug) {
+        if (!windows.has(slug)) {
+          windows.set(slug, getText(slug + '.yml').then(text => {
+            const date = key => Date.parse(
+              (text.match(new RegExp('^' + key + ':\\s*(.+)$', 'm')) || [])[1]
+            );
+            return { start: date('startTime'), end: date('lastUpdated') };
+          }));
+        }
+        return windows.get(slug);
+      }
+
+      async function addHistory(row) {
+        if (row.dataset.pvHistory) return;
+        const link = row.querySelector('h4 a');
+        if (!link) return;
+        row.dataset.pvHistory = 'loading';
+
+        try {
+          const slug = new URL(link.href).pathname.split('/').filter(Boolean).pop();
+          if (!summary) summary = getText('summary.json').then(JSON.parse);
+          const [sites, range] = await Promise.all([summary, getWindow(slug)]);
+          const site = sites.find(item => item.slug === slug);
+          if (!site || !site.dailyMinutesDown || !row.isConnected) return;
+
+          const today = new Date();
+          today.setUTCHours(0, 0, 0, 0);
+          const history = document.createElement('div');
+          history.className = 'pv-history';
+          const strip = document.createElement('div');
+          strip.className = 'pv-strip';
+          strip.setAttribute('aria-hidden', 'true');
+          let affected = 0;
+          let unknown = 0;
+
+          for (let offset = 30; offset >= 1; offset--) {
+            const start = today.getTime() - offset * day;
+            const key = new Date(start).toISOString().slice(0, 10);
+            const bar = document.createElement('i');
+            if (start >= range.start && start + day <= range.end) {
+              const minutes = Number(site.dailyMinutesDown[key] || 0);
+              bar.className = minutes >= 1440 ? 'out' : minutes > 0 ? 'partial' : 'ok';
+              if (minutes > 0) affected++;
+            } else {
+              unknown++;
+            }
+            strip.append(bar);
+          }
+
+          const caption = document.createElement('span');
+          caption.className = 'pv-caption';
+          caption.textContent = 'Laatste 30 dagen · ' + (
+            affected === 1 ? '1 dag met uitval' : affected + ' dagen met uitval'
+          ) + (unknown ? ' · ' + unknown + ' zonder volledige meetperiode' : '');
+          history.append(strip, caption);
+          row.append(history);
+        } catch {
+          // De standaardrij met status en uptime blijft beschikbaar.
+        }
+      }
+
+      function scan() {
+        document.querySelectorAll('.live-status article.graph:not([data-pv-history])')
+          .forEach(addHistory);
+      }
+
+      function start() {
+        scan();
+        new MutationObserver(scan).observe(document.body, {
+          childList: true,
+          subtree: true
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start, { once: true });
+      } else {
+        start();
+      }
+    })();
