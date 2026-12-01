@@ -1,7 +1,7 @@
 <div align="center">
 
 # Primair Vastgoed | Status page
-===
+
 Bereikbaarheid en snelheid van onze websites en applicaties.
 
 [**Bekijk de live status ↗**](https://status.primairvastgoed.nl) &nbsp; · &nbsp; [Storingsmeldingen](https://github.com/lucasenlucas/Primair_Beheer-status/issues)
