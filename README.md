@@ -3,10 +3,7 @@
 <a href="https://primairvastgoed.nl">
   <img src="https://icons.duckduckgo.com/ip3/primairvastgoed.nl.ico" width="48" height="48" alt="Primair Vastgoed">
 </a>
-
-# Primair Vastgoed
-
-**Systeemstatus**
+# Primair Vastgoed | Status page
 
 Bereikbaarheid en snelheid van onze websites en applicaties.
 
@@ -14,13 +11,10 @@ Bereikbaarheid en snelheid van onze websites en applicaties.
 
 </div>
 
----
-
 ## Weekoverzicht
 
 De cijfers tonen de beschikbaarheid en gemiddelde responstijd over de afgelopen **7 dagen**. Klik op een website voor de meetgeschiedenis.
 
-<!--primair:metingen:start-->
 ### Primair
 
 | Website | Uptime | Responstijd |
