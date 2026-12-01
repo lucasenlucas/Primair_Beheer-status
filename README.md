@@ -6,52 +6,51 @@
 
 # Primair Vastgoed
 
-**Status van onze websites en applicaties**
+**Systeemstatus**
 
-[Open de statuspagina ↗](https://status.primairvastgoed.nl) &nbsp; · &nbsp; [Bekijk storingsmeldingen](https://github.com/lucasenlucas/Primair_Beheer-status/issues)
+Bereikbaarheid en snelheid van onze websites en applicaties.
+
+[**Bekijk de live status ↗**](https://status.primairvastgoed.nl) &nbsp; · &nbsp; [Storingsmeldingen](https://github.com/lucasenlucas/Primair_Beheer-status/issues)
 
 </div>
 
 ---
 
-## Actuele status
+## Weekoverzicht
 
-[Storingen](https://status.primairvastgoed.nl): <!--live status--> **Geen openstaande storingsmeldingen**
+De cijfers tonen de beschikbaarheid en gemiddelde responstijd over de afgelopen **7 dagen**. Klik op een website voor de meetgeschiedenis.
 
-## Websites en applicaties
+<!--primair:metingen:start-->
+### Primair
 
-De weekgrafiek toont hoe snel een website reageert. Open de meetgeschiedenis voor het uptimepercentage, eerdere metingen en de responstijd per periode.
+| Website | Uptime | Responstijd |
+| :--- | ---: | ---: |
+| [Primair Vastgoed](https://status.primairvastgoed.nl/history/primair-vastgoed) | 100,00% | 1.173 ms |
+| [Primair Agenda](https://status.primairvastgoed.nl/history/primair-agenda) | 100,00% | 1.050 ms |
 
-<!--start: status pages-->
-<!-- Dit overzicht wordt bijgewerkt door Upptime. -->
-<!-- prettier-ignore -->
-| Website | Responstijd afgelopen week | Meetgeschiedenis |
-| :--- | :---: | :--- |
-| [Primair Vastgoed](https://primairvastgoed.nl) | ![Responstijd Primair Vastgoed](./graphs/primair-vastgoed/response-time-week.png) | [Bekijk metingen ↗](https://status.primairvastgoed.nl/history/primair-vastgoed) |
-| [Primair Agenda](https://agenda.primairvastgoed.nl) | ![Responstijd Primair Agenda](./graphs/primair-agenda/response-time-week.png) | [Bekijk metingen ↗](https://status.primairvastgoed.nl/history/primair-agenda) |
-| [Central Studios](https://c-studios.nl) | ![Responstijd Central Studios](./graphs/central-studios/response-time-week.png) | [Bekijk metingen ↗](https://status.primairvastgoed.nl/history/central-studios) |
-| [La Pappardella](https://la-pappardella.nl) | ![Responstijd La Pappardella](./graphs/la-pappardella/response-time-week.png) | [Bekijk metingen ↗](https://status.primairvastgoed.nl/history/la-pappardella) |
-| [Ingipipa Park](https://ingipipa-park.com) | ![Responstijd Ingipipa Park](./graphs/ingipipa-park/response-time-week.png) | [Bekijk metingen ↗](https://status.primairvastgoed.nl/history/ingipipa-park) |
-| [Antunes Bouw](https://antunesbouw.nl) | ![Responstijd Antunes Bouw](./graphs/antunes-bouw/response-time-week.png) | [Bekijk metingen ↗](https://status.primairvastgoed.nl/history/antunes-bouw) |
-| [Lentze Property](https://lentzeproperty.com) | ![Responstijd Lentze Property](./graphs/lentze-property/response-time-week.png) | [Bekijk metingen ↗](https://status.primairvastgoed.nl/history/lentze-property) |
-| [Lentze](https://lentze.com) | ![Responstijd Lentze](./graphs/lentze/response-time-week.png) | [Bekijk metingen ↗](https://status.primairvastgoed.nl/history/lentze) |
-| [CM Mediation](https://www.cmmediation.nl) | ![Responstijd CM Mediation](./graphs/cm-mediation/response-time-week.png) | [Bekijk metingen ↗](https://status.primairvastgoed.nl/history/cm-mediation) |
-| [Mejia Maintenance](https://mejiamaintenance.nl) | ![Responstijd Mejia Maintenance](./graphs/mejia-maintenance/response-time-week.png) | [Bekijk metingen ↗](https://status.primairvastgoed.nl/history/mejia-maintenance) |
-| [2nd Home](https://2ndhome.nl) | ![Responstijd 2nd Home](./graphs/2nd-home/response-time-week.png) | [Bekijk metingen ↗](https://status.primairvastgoed.nl/history/2nd-home) |
-<!--end: status pages-->
+### Overige websites
+
+| Website | Uptime | Responstijd |
+| :--- | ---: | ---: |
+| [2nd Home](https://status.primairvastgoed.nl/history/2nd-home) | 100,00% | 544 ms |
+| [Antunes Bouw](https://status.primairvastgoed.nl/history/antunes-bouw) | 100,00% | 742 ms |
+| [Central Studios](https://status.primairvastgoed.nl/history/central-studios) | 100,00% | 557 ms |
+| [CM Mediation](https://status.primairvastgoed.nl/history/cm-mediation) | 100,00% | 1.006 ms |
+| [Ingipipa Park](https://status.primairvastgoed.nl/history/ingipipa-park) | 100,00% | 1.149 ms |
+| [La Pappardella](https://status.primairvastgoed.nl/history/la-pappardella) | 100,00% | 575 ms |
+| [Lentze](https://status.primairvastgoed.nl/history/lentze) | 100,00% | 713 ms |
+| [Lentze Property](https://status.primairvastgoed.nl/history/lentze-property) | 100,00% | 584 ms |
+| [Mejia Maintenance](https://status.primairvastgoed.nl/history/mejia-maintenance) | 100,00% | 539 ms |
+<!--primair:metingen:end-->
+
+---
 
 <details>
-<summary><strong>Technisch beheer</strong></summary>
+<summary><strong>Over de metingen</strong></summary>
 
-[Upptime](https://github.com/upptime/upptime) controleert de bereikbaarheid via GitHub Actions. Elke website heeft een eigen bestand met [historische metingen](./history).
+**Uptime** geeft aan welk percentage van de meetperiode een website bereikbaar was. **Responstijd** is de gemiddelde tijd tot de monitor een antwoord ontving. Een lagere waarde betekent een snellere reactie.
 
-| Controle | Laatste uitvoering |
-| :--- | :--- |
-| Bereikbaarheid | [![Uptime CI][uptime-badge]][uptime-run] |
-| Responstijd | [![Response Time CI][response-badge]][response-run] |
-| Grafieken | [![Graphs CI][graphs-badge]][graphs-run] |
-| Statuspagina | [![Static Site CI][site-badge]][site-run] |
-| Statusoverzicht | [![Summary CI][summary-badge]][summary-run] |
+[Upptime](https://github.com/upptime/upptime) voert de controles uit via [GitHub Actions](https://github.com/lucasenlucas/Primair_Beheer-status/actions). De resultaten per website staan in de map [history](./history).
 
 </details>
 
@@ -62,13 +61,7 @@ De code valt onder de [MIT-licentie](./LICENSE) © [Anand Chowdhary](https://ana
 
 </details>
 
-[uptime-badge]: https://github.com/lucasenlucas/Primair_Beheer-status/actions/workflows/uptime.yml/badge.svg
-[uptime-run]: https://github.com/lucasenlucas/Primair_Beheer-status/actions/workflows/uptime.yml
-[response-badge]: https://github.com/lucasenlucas/Primair_Beheer-status/actions/workflows/response-time.yml/badge.svg
-[response-run]: https://github.com/lucasenlucas/Primair_Beheer-status/actions/workflows/response-time.yml
-[graphs-badge]: https://github.com/lucasenlucas/Primair_Beheer-status/actions/workflows/graphs.yml/badge.svg
-[graphs-run]: https://github.com/lucasenlucas/Primair_Beheer-status/actions/workflows/graphs.yml
-[site-badge]: https://github.com/lucasenlucas/Primair_Beheer-status/actions/workflows/site.yml/badge.svg
-[site-run]: https://github.com/lucasenlucas/Primair_Beheer-status/actions/workflows/site.yml
-[summary-badge]: https://github.com/lucasenlucas/Primair_Beheer-status/actions/workflows/summary.yml/badge.svg
-[summary-run]: https://github.com/lucasenlucas/Primair_Beheer-status/actions/workflows/summary.yml
+<div align="center">
+  <br>
+  <sub><strong>Primair Vastgoed</strong> &nbsp; · &nbsp; <a href="https://primairvastgoed.nl">Website</a> &nbsp; · &nbsp; <a href="https://status.primairvastgoed.nl">Statuspagina</a></sub>
+</div>
