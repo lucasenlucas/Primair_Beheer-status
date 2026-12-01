@@ -1,8 +1,5 @@
 <div align="center">
 
-<a href="https://primairvastgoed.nl">
-  <img src="https://icons.duckduckgo.com/ip3/primairvastgoed.nl.ico" width="48" height="48" alt="Primair Vastgoed">
-</a>
 # Primair Vastgoed | Status page
 
 Bereikbaarheid en snelheid van onze websites en applicaties.
