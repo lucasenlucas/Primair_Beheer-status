@@ -48,7 +48,7 @@ De cijfers tonen de beschikbaarheid en gemiddelde responstijd over de afgelopen 
 <details>
 <summary><strong>Licenties</strong></summary>
 
-De code valt onder de [MIT-licentie](./LICENSE) © [Anand Chowdhary](https://anandchowdhary.com). Voor de [historische meetgegevens](./history) geldt de [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
+De code valt onder de [MIT-licentie](./LICENSE) © [Anand Chowdhary](https://anandchowdhary.com). Voor de [historische meetgegevens](./history) geldt de [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) (modificaties naar de primair branding zijn gedaan door [Lucas Mangroelal](https://lucasmangroelal.nl).
 
 </details>
 
