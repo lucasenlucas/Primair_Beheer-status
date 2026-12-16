@@ -57,75 +57,133 @@ i18n:
   down: Onbereikbaar
   degraded: Verminderd bereikbaar
   loading: Gegevens laden
-  footer: "[Primair Vastgoed](https://primairvastgoed.nl) · Systeemstatus"
+  footer: "[Primair Development](https://primairvastgoed.nl) · Systeemstatus"
 
 status-website:
   cname: status.primairvastgoed.nl
-  name: Primair Vastgoed Status
+  name: Primair Development
   theme: light
-  logoUrl: https://raw.githubusercontent.com/lucasenlucas/Primair_Beheer-status/master/assets/primair-vastgoed.png
-  favicon: https://raw.githubusercontent.com/lucasenlucas/Primair_Beheer-status/master/assets/primair-beeldmerk.png
+  logoUrl: https://raw.githubusercontent.com/lucasenlucas/Primair_Beheer-status/master/assets/primair-development-kleur.svg
+  favicon: https://raw.githubusercontent.com/lucasenlucas/Primair_Beheer-status/master/assets/primair-p-app-creme.png
   introTitle: Systeemstatus
 
   navbar:
-    - title: Naar Primair Vastgoed
+    - title: Primair Vastgoed
       href: https://primairvastgoed.nl
 
   css: |
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750;800&display=swap');
+
+    /* =====================================
+       PRIMAIR DEVELOPMENT
+       Brand identity
+       ===================================== */
+
     :root {
-      --primair: #1e4d77;
-      --ink: #192731;
-      --muted: #526575;
-      --line: #dce3e9;
-      --good: #15846c;
-      --warn: #ad670a;
-      --bad: #be4049;
-      --body-background-color: #fff;
+      --primair: #E85032;
+      --primair-hover: #D74327;
+      --ink: #10151E;
+      --cream: #F4F1E9;
+      --white: #FFFFFF;
+      --muted: #65676D;
+      --line: #E6E3DC;
+
+      --good: #168365;
+      --warn: #AD670A;
+      --bad: #C83B3B;
+
+      --body-background-color: #F4F1E9;
       --body-text-color: var(--ink);
-      --card-background-color: #fff;
+
+      --card-background-color: #FFFFFF;
       --card-border-color: var(--line);
-      --nav-background-color: #fff;
+
+      --nav-background-color: #F4F1E9;
       --nav-border-bottom-color: transparent;
       --nav-current-border-bottom-color: var(--primair);
+
       --up-border-left-color: var(--good);
       --down-border-left-color: var(--bad);
       --degraded-border-left-color: var(--warn);
     }
 
-    * { box-sizing: border-box; }
+    /* =====================================
+       General
+       ===================================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--cream);
+    }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Inter", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.5;
       color: var(--ink);
-      background: white;
+      background: var(--cream);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    nav .container, main.container {
-      max-width: 960px;
-      margin-inline: auto;
-      padding-inline: clamp(16px, 4vw, 40px);
+    ::selection {
+      background: var(--primair);
+      color: var(--ink);
     }
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    a:hover {
+      color: var(--primair-hover);
+    }
+
+    nav .container,
+    main.container {
+      max-width: 1040px;
+      margin-inline: auto;
+      padding-inline: clamp(20px, 5vw, 48px);
+    }
+
+    /* =====================================
+       Navigation
+       ===================================== */
 
     body nav {
       padding: 0;
-      margin-bottom: clamp(24px, 4vw, 48px);
+      margin-bottom: clamp(32px, 5vw, 64px);
       border: 0;
+      background: var(--cream);
+      box-shadow: none;
     }
 
     nav .container {
-      min-height: 88px;
-      gap: 12px;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
-    nav a.logo { margin: 0; }
+    nav a.logo {
+      margin: 0;
+    }
+
     nav a.logo img {
       display: block;
-      width: clamp(116px, 18vw, 168px);
+      width: clamp(155px, 22vw, 220px);
       height: auto;
       margin: 0;
+      object-fit: contain;
     }
 
     nav a.logo div {
@@ -136,91 +194,194 @@ status-website:
       clip-path: inset(50%);
     }
 
-    nav li a {
-      display: inline-block;
-      padding: 9px 14px;
-      border-radius: 8px;
-      color: white;
-      background: var(--primair);
-      font-size: .875rem;
-      font-weight: 600;
-      transition: background-color 150ms ease;
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
-    nav li a:hover { background: #143956; }
+    nav li a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 100px;
+      color: #FFFFFF;
+      background: var(--ink);
+      font-size: .875rem;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      text-decoration: none;
+      transition: background-color .25s ease,
+                  color .25s ease,
+                  transform .25s ease;
+    }
 
-    main > header { margin-bottom: 18px; }
-    main h1, main h2, main h4 { color: var(--ink); }
+    nav li a::after {
+      content: "↗";
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    nav li a:hover {
+      background: var(--primair);
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================
+       Typography
+       ===================================== */
+
+    main > header {
+      margin-bottom: 32px;
+    }
+
+    main h1,
+    main h2,
+    main h3,
+    main h4 {
+      color: var(--ink);
+      font-family: "Inter", sans-serif;
+    }
+
     main h1 {
-      font-size: clamp(1.65rem, 4vw, 2.35rem);
-      font-weight: 650;
-      letter-spacing: -.04em;
+      margin: 0 0 18px;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 750;
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+
+    main h1::after {
+      content: ".";
+      color: var(--primair);
     }
 
     main h2 {
-      font-size: 1.18rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -.035em;
+    }
+
+    main h3 {
+      font-size: 1.1rem;
       font-weight: 650;
       letter-spacing: -.025em;
     }
 
+    main p {
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.65;
+    }
+
+    /* =====================================
+       Overall system status
+       ===================================== */
+
     main > article.up {
+      position: relative;
       padding: 0;
+      margin-bottom: 32px;
       overflow: hidden;
-      border: 1px solid #87c9b8;
-      border-radius: 12px;
-      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #FFFFFF;
       font-size: 0;
+      box-shadow: none;
     }
 
     main > article.up::before,
     main > article.up::after {
       display: block;
-      padding: 15px 20px;
     }
 
     main > article.up::before {
       content: "Geen openstaande storingsmeldingen";
-      color: #115848;
-      background: #ddf5ed;
-      font-size: 1.05rem;
+      padding: 23px 26px 8px;
+      color: var(--good);
+      background: #FFFFFF;
+      font-size: 1.1rem;
       font-weight: 650;
+      letter-spacing: -.025em;
     }
 
     main > article.up::after {
       content: "Bekijk hieronder de laatste metingen per website.";
+      padding: 0 26px 23px;
       color: var(--muted);
-      font-size: .94rem;
+      background: #FFFFFF;
+      font-size: .9rem;
+      font-weight: 400;
+      line-height: 1.6;
     }
 
     main article.down-active {
-      border-radius: 10px;
-      background: #fff5f5;
+      padding: 24px;
+      border: 1px solid #EACBCB;
+      border-radius: 20px;
+      background: #FFF5F5;
+      box-shadow: none;
     }
+
+    /* =====================================
+       Status overview header
+       ===================================== */
 
     main .f:has(+ .live-status) {
-      padding: 16px 18px;
-      gap: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 22px 24px;
+      gap: 16px;
+      background: #FFFFFF;
       border: 1px solid var(--line);
-      border-radius: 12px 12px 0 0;
+      border-radius: 20px 20px 0 0;
+      box-shadow: none;
     }
 
-    main .f:has(+ .live-status) h2 { margin: 0; }
+    main .f:has(+ .live-status) h2 {
+      margin: 0;
+    }
+
+    /* =====================================
+       Time period selector
+       ===================================== */
 
     form:has(#data_month) {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 3px;
-      padding: 3px;
-      border-radius: 8px;
-      background: #f0f4f7;
+      padding: 4px;
+      border-radius: 100px;
+      background: var(--cream);
     }
 
     form:has(#data_month) label {
       display: block;
       margin: 0;
-      padding: 4px 8px;
-      border-radius: 5px;
+      padding: 7px 12px;
+      border-radius: 100px;
       color: var(--muted);
-      font-size: .79rem;
+      font-size: .78rem;
+      font-weight: 550;
+      letter-spacing: -.015em;
       cursor: pointer;
+      transition: background-color .2s ease,
+                  color .2s ease;
+    }
+
+    form:has(#data_month) label:hover {
+      color: var(--ink);
+      background: #E8E5DD;
     }
 
     form:has(#data_month) input {
@@ -233,9 +394,9 @@ status-website:
     }
 
     form:has(#data_month) input:checked + label {
-      color: var(--primair);
-      background: white;
-      box-shadow: 0 1px 3px #19334c24;
+      color: #FFFFFF;
+      background: var(--ink);
+      box-shadow: none;
     }
 
     :focus-visible,
@@ -244,95 +405,375 @@ status-website:
       outline-offset: 3px;
     }
 
+    /* =====================================
+       Website status cards
+       ===================================== */
+
     section.live-status {
+      overflow: hidden;
       border: 1px solid var(--line);
       border-top: 0;
-      border-radius: 0 0 12px 12px;
-      overflow: hidden;
+      border-radius: 0 0 20px 20px;
+      background: #FFFFFF;
+      box-shadow: none;
     }
 
     section.live-status article.graph {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto auto;
       align-items: baseline;
-      gap: 7px 14px;
+      gap: 10px 20px;
       margin: 0;
-      padding: 17px 18px;
+      padding: 22px 24px;
       border: 0;
       border-radius: 0;
-      background: white;
-      transition: background-color 160ms ease;
+      background: #FFFFFF;
+      box-shadow: none;
+      transition: background-color .2s ease;
     }
 
-    section.live-status article + article { border-top: 1px solid var(--line); }
-    section.live-status article.graph:hover { background: #f7fafc; }
-    section.live-status article h4 { margin: 0; font-size: 1rem; }
-    section.live-status article h4 img { display: none; }
+    section.live-status article + article {
+      border-top: 1px solid var(--line);
+    }
+
+    section.live-status article.graph:hover {
+      background: #FAF8F4;
+    }
+
+    section.live-status article h4 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 650;
+      letter-spacing: -.025em;
+    }
+
+    section.live-status article h4 a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    section.live-status article h4 a:hover {
+      color: var(--primair-hover);
+    }
+
+    section.live-status article h4 img {
+      display: none;
+    }
+
+    /* =====================================
+       Status indicators
+       ===================================== */
 
     section.live-status article h4::before {
       content: "";
       display: inline-block;
       width: 9px;
       height: 9px;
-      margin-right: 9px;
+      margin-right: 11px;
       border-radius: 50%;
-      background: #8996a0;
+      background: #A0A0A0;
+      vertical-align: middle;
     }
 
-    section.live-status .up h4::before { background: var(--good); }
-    section.live-status .down h4::before { background: var(--bad); }
-    section.live-status .degraded h4::before { background: var(--warn); }
+    section.live-status .up h4::before {
+      background: var(--good);
+      box-shadow: 0 0 0 4px #16836514;
+    }
+
+    section.live-status .down h4::before {
+      background: var(--bad);
+      box-shadow: 0 0 0 4px #C83B3B14;
+    }
+
+    section.live-status .degraded h4::before {
+      background: var(--warn);
+      box-shadow: 0 0 0 4px #AD670A14;
+    }
 
     section.live-status article > div {
       color: var(--muted);
-      font-size: .83rem;
+      font-size: .85rem;
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
+      letter-spacing: -.015em;
     }
 
-    .pv-history { grid-column: 1 / -1; }
+    /* =====================================
+       30 day uptime history
+       ===================================== */
+
+    .pv-history {
+      grid-column: 1 / -1;
+      margin-top: 2px;
+    }
+
     .pv-strip {
       display: grid;
       grid-template-columns: repeat(30, minmax(0, 1fr));
-      gap: 3px;
-      margin: 5px 0;
+      gap: 4px;
+      margin: 6px 0 8px;
     }
 
     .pv-strip i {
-      height: 14px;
-      border-radius: 2px;
-      background: #dbe2e8;
+      display: block;
+      height: 16px;
+      border-radius: 4px;
+      background: #E6E3DC;
+      transition: opacity .2s ease,
+                  transform .2s ease;
     }
 
-    .pv-strip .ok { background: #24a58a; }
-    .pv-strip .partial { background: #dfa12f; }
-    .pv-strip .out { background: #cf5960; }
-    .pv-caption { font-size: .73rem; color: var(--muted); }
+    .pv-strip i:hover {
+      opacity: .8;
+      transform: scaleY(1.15);
+    }
+
+    .pv-strip .ok {
+      background: #219B78;
+    }
+
+    .pv-strip .partial {
+      background: #E4A337;
+    }
+
+    .pv-strip .out {
+      background: #D94444;
+    }
+
+    .pv-caption {
+      display: block;
+      font-size: .74rem;
+      font-weight: 450;
+      color: var(--muted);
+      letter-spacing: -.01em;
+    }
+
+    /* =====================================
+       Incidents
+       ===================================== */
+
+    main > section:not(.live-status) {
+      margin-top: 32px;
+    }
+
+    main > section:not(.live-status) article {
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #FFFFFF;
+      box-shadow: none;
+    }
+
+    main > section:not(.live-status) article a {
+      font-weight: 600;
+    }
+
+    /* =====================================
+       Footer
+       ===================================== */
+
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      color: var(--muted);
+      font-size: .85rem;
+      font-weight: 450;
+      text-align: center;
+      background: transparent;
+    }
+
+    footer a {
+      color: var(--ink);
+      font-weight: 650;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    footer a:hover {
+      color: var(--primair-hover);
+    }
+
+    /* =====================================
+       Animations
+       ===================================== */
 
     @keyframes pv-enter {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      main > header, main > article.up, .pv-strip {
-        animation: pv-enter 220ms ease-out both;
+      main > header {
+        animation: pv-enter .4s ease-out both;
+      }
+
+      main > article.up {
+        animation: pv-enter .4s .06s ease-out both;
+      }
+
+      main .f:has(+ .live-status) {
+        animation: pv-enter .4s .12s ease-out both;
+      }
+
+      section.live-status {
+        animation: pv-enter .4s .12s ease-out both;
+      }
+
+      .pv-strip {
+        animation: pv-enter .3s ease-out both;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: 0s !important; }
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition-duration: 0s !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* =====================================
+       Mobile
+       ===================================== */
+
+    @media (max-width: 768px) {
+      nav .container,
+      main.container {
+        padding-inline: 20px;
+      }
+
+      nav .container {
+        min-height: 84px;
+      }
+
+      body nav {
+        margin-bottom: 36px;
+      }
+
+      main .f:has(+ .live-status) {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      section.live-status article.graph {
+        padding: 20px;
+      }
+
+      form:has(#data_month) {
+        max-width: 100%;
+        border-radius: 18px;
+      }
     }
 
     @media (max-width: 580px) {
-      nav .container { min-height: 74px; }
-      nav li a { font-size: .78rem; padding: 8px 10px; }
+      nav .container {
+        min-height: 76px;
+        gap: 10px;
+      }
+
+      nav a.logo img {
+        width: 145px;
+      }
+
+      nav li a {
+        font-size: .76rem;
+        padding: 9px 13px;
+      }
+
+      nav li a::after {
+        font-size: .85rem;
+      }
+
+      main h1 {
+        font-size: clamp(2rem, 9vw, 2.8rem);
+      }
+
+      main h2 {
+        font-size: 1.12rem;
+      }
+
+      main > header {
+        margin-bottom: 24px;
+      }
+
+      main > article.up {
+        border-radius: 16px;
+        margin-bottom: 24px;
+      }
+
+      main > article.up::before {
+        padding: 20px 18px 6px;
+        font-size: 1rem;
+      }
+
+      main > article.up::after {
+        padding: 0 18px 20px;
+        font-size: .83rem;
+      }
+
+      main .f:has(+ .live-status) {
+        padding: 18px 16px;
+        border-radius: 16px 16px 0 0;
+      }
+
+      form:has(#data_month) {
+        gap: 2px;
+        padding: 3px;
+      }
+
+      form:has(#data_month) label {
+        font-size: .7rem;
+        padding: 6px 8px;
+      }
+
+      section.live-status {
+        border-radius: 0 0 16px 16px;
+      }
+
       section.live-status article.graph {
         grid-template-columns: 1fr auto;
-        padding: 14px;
-        gap: 4px 8px;
+        padding: 18px 16px;
+        gap: 6px 10px;
       }
-      section.live-status article.graph h4 { grid-column: 1 / -1; }
-      .pv-strip { gap: 2px; }
+
+      section.live-status article.graph h4 {
+        grid-column: 1 / -1;
+        font-size: .95rem;
+      }
+
+      section.live-status article > div {
+        font-size: .8rem;
+      }
+
+      .pv-strip {
+        gap: 2px;
+      }
+
+      .pv-strip i {
+        height: 13px;
+        border-radius: 3px;
+      }
+
+      .pv-caption {
+        font-size: .7rem;
+      }
+
+      footer {
+        padding: 36px 20px;
+        font-size: .78rem;
+      }
     }
 
   js: |
@@ -375,11 +816,14 @@ status-website:
 
           const today = new Date();
           today.setUTCHours(0, 0, 0, 0);
+
           const history = document.createElement('div');
           history.className = 'pv-history';
+
           const strip = document.createElement('div');
           strip.className = 'pv-strip';
           strip.setAttribute('aria-hidden', 'true');
+
           let affected = 0;
           let unknown = 0;
 
@@ -387,6 +831,7 @@ status-website:
             const start = today.getTime() - offset * day;
             const key = new Date(start).toISOString().slice(0, 10);
             const bar = document.createElement('i');
+
             if (start >= range.start && start + day <= range.end) {
               const minutes = Number(site.dailyMinutesDown[key] || 0);
               bar.className = minutes >= 1440 ? 'out' : minutes > 0 ? 'partial' : 'ok';
@@ -394,16 +839,20 @@ status-website:
             } else {
               unknown++;
             }
+
             strip.append(bar);
           }
 
           const caption = document.createElement('span');
           caption.className = 'pv-caption';
+
           caption.textContent = 'Laatste 30 dagen · ' + (
             affected === 1 ? '1 dag met uitval' : affected + ' dagen met uitval'
           ) + (unknown ? ' · ' + unknown + ' zonder volledige meetperiode' : '');
+
           history.append(strip, caption);
           row.append(history);
+
         } catch {
           // De standaardrij met status en uptime blijft beschikbaar.
         }
@@ -416,6 +865,7 @@ status-website:
 
       function start() {
         scan();
+
         new MutationObserver(scan).observe(document.body, {
           childList: true,
           subtree: true
